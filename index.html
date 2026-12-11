@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="mn">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galomt AI · Дулааны зөвлөх</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header><a class="brand" href="#home"><span class="mark">♨</span> GALOMT<span> AI</span></a>
+        <nav><a href="#home">Нүүр</a><a href="#assessment">Үнэлгээ</a><a href="#energy">Цахилгаан</a><a
+                href="#advisor">AI зөвлөх</a><a href="#model">AI загвар</a></nav><span class="tag">Сургалтын
+            prototype</span>
+    </header>
+    <main id="home">
+        <section class="hero">
+            <div>
+                <div class="eyebrow">МОНГОЛ ӨРХӨД ЗОРИУЛАВ</div>
+                <h1>Дулаан гэр.<br>Ухаалаг шийдэл.</h1>
+                <p>Камер шаардахгүй. Сууцны мэдээллээ оруулж, дулаан алдагдаж болзошгүй хийцүүдийг харьцуулан шалгаарай.
+                </p><a class="button" href="#assessment">Үнэлгээ эхлүүлэх →</a>
+            </div>
+            <div class="hero-art"><svg viewBox="0 0 360 245" role="img" aria-label="Орон сууцны зураглал">
+                    <rect x="95" y="20" width="170" height="200" rx="8" fill="#d7e5d8" />
+                    <rect x="86" y="17" width="188" height="12" rx="4" fill="#e8b17c" />
+                    <g id="heroWindows"></g>
+                    <path d="M30 220H330" stroke="#e8b17c" stroke-width="2" />
+                    <path d="M70 73H30m5 -6 -7 6 7 6M290 145h40m-7 -6 7 6 -7 6" stroke="#edb27e" stroke-width="3"
+                        fill="none" />
+                </svg><span>Өрхийн дулааны загварчлал</span></div>
+        </section>
+        <section class="section" id="assessment">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">01 / ӨРХИЙН ҮНЭЛГЭЭ</div>
+                    <h2>Таны сууцны мэдээлэл</h2>
+                </div><span class="tag">Камергүй тооцоо</span>
+            </div>
+            <div class="notice">Энэ бол сургалтын загвар. Бодит дулаан алдагдлыг хэмжихгүй. Доорх U утга, талбай,
+                температур нь засварлах боломжтой жишээ таамаглал юм.</div>
+            <div class="layout">
+                <div class="panel"><label>Сууцны төрөл</label>
+                    <div class="choices" id="types"><button data-type="apartment" class="active">Орон
+                            сууц</button><button data-type="house">Хувийн байшин</button><button data-type="ger">Монгол
+                            гэр</button></div>
+                    <div id="apartmentOptions" class="fields"><label>Амьдардаг давхар<input id="floorNo" type="number"
+                                min="1" max="100" value="5"></label><label>Нийт давхар<input id="floors" type="number"
+                                min="1" max="100" value="5"></label><label class="check"><input type="checkbox"
+                                id="corner" checked> Булангийн айл</label></div>
+                    <div class="fields"><label>Сууцны талбай, м²<input id="area" type="number" min="10" max="1000"
+                                value="60"></label><label>Дотор температур, °C<input id="inside" type="number" min="-20"
+                                max="50" value="22"></label><label>Гадаах температур, °C<input id="outside"
+                                type="number" min="-65" max="50" value="-25"></label></div><button class="secondary"
+                        id="preset">Жишээ талбайг шинэчлэх</button>
+                    <p class="muted">Талбайг автоматаар ойролцоолно. Доорх хийц бүрийн бодит хэмжээг мэдэж байвал
+                        өөрчилнө үү. Хөрш айлтай залгаа, ижил температуртай хэсгийг 0 гэж оруулж болно.</p>
+                    <details open>
+                        <summary>Хийц тус бүрийн дэлгэрэнгүй мэдээлэл</summary>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Хэсэг</th>
+                                        <th>Талбай м²</th>
+                                        <th>U, W/m²K</th>
+                                        <th>Нөгөө тал °C</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="partInputs"></tbody>
+                            </table>
+                        </div>
+                        <p class="muted">Шал, дээвэр нь гадаа бус хөрс, зоорь эсвэл хөрштэй залгаа бол нөгөө талын
+                            температурыг өөрчилнө. Монгол гэрийн муруй хийцийг хялбаршуулсан.</p>
+                    </details><button class="button full" id="calculate">Дулааны тооцоо гаргах →</button>
+                    <p id="formError" role="alert" class="error"></p>
+                </div>
+                <div class="panel result" id="results" aria-live="polite">
+                    <div class="eyebrow">ТООЦООЛСОН ҮР ДҮН</div>
+                    <h2 id="total">— W</h2>
+                    <p class="muted">Зөвхөн сонгосон хийцээр дамжих дулааны алдагдлын чадал</p>
+                    <div id="diagram" class="diagram"></div>
+                    <div id="bars"></div>
+                    <div id="recommend" class="recommend"></div>
+                    <div class="model-result"><strong>ML туршилтын загвар (L8)</strong>
+                        <p id="mlPrediction">—</p><small>Зохиомол өгөгдөлд сургасан Random Forest. Физикийн үр дүнтэй
+                            харьцуулж үзүүлэв; бодит айлд баталгаажаагүй.</small>
+                        <p id="regPrediction"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="energy">
+            <div class="eyebrow">02 / ЦАХИЛГААН</div>
+            <h2>Хэрэглээний тооцоолуур</h2>
+            <div class="panel">
+                <div class="fields"><label>Хэрэгсэл<input id="device" value="Цахилгаан халаагуур"></label><label>Чадал,
+                        W<input id="watts" type="number" min="0" value="1500"></label><label>Өдөрт ашиглах цаг<input
+                            id="hours" type="number" min="0" max="24" value="4"></label><label>Сард ашиглах өдөр<input
+                            id="days" type="number" min="0" max="31" value="30"></label><label>Тариф, ₮/кВт.ц (заавал
+                        биш)<input id="tariff" type="number" min="0" placeholder="Өөрийн тариф"></label></div><button
+                    class="secondary" id="addDevice">+ Хэрэгсэл нэмэх</button>
+                <p class="error" id="energyError"></p>
+                <div id="deviceList"></div>
+                <div class="energy-total" id="energyTotal">0 кВт.ц</div>
+                <p class="muted">Тогтмол чадлаар ажиллана гэж тооцсон. Бодит төлбөр, шаталсан тариф, хураамж ялгаатай
+                    байж болно.</p>
+            </div>
+        </section>
+        <section class="section" id="advisor">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">AI / УХААЛАГ ЗӨВЛӨХ</div>
+                    <h2>Таны өрхөд тохирсон зөвлөмж</h2>
+                </div><span class="tag">V3</span>
+            </div>
+            <div class="panel">
+                <p class="muted">Дулааны сүүлд баталгаажуулсан тооцоо болон цахилгааны жагсаалтад үндэслэнэ. Параметр
+                    өөрчилсөн бол дулааны тооцоог дахин гаргана уу.</p>
+                <div id="advisorSummary" class="advisor-summary"></div>
+                <h3>Дүрэмд суурилсан зөвлөмж (офлайн)</h3>
+                <div id="offlineAdvice" class="advisor-advice" aria-live="polite"></div>
+                <div class="advisor-ai">
+                    <h3>AI-аар дэлгэрэнгүй тайлбарлуулах</h3>
+                    <p class="muted">Товч дарахад тооцооны параметр болон төхөөрөмжийн нэр, хэрэглээг OpenAI API руу
+                        илгээнэ. Хувийн мэдээлэл бүү оруул. API түлхүүр, интернэт болон API төлбөр шаардлагатай.</p>
+                    <button class="button" id="askAdvisor">AI зөвлөмж авах</button>
+                    <p id="aiStatus" class="muted" role="status"></p>
+                    <div id="aiAdvice" class="advisor-advice" aria-live="polite"></div>
+                </div>
+                <p class="notice">Тооцоолол нь бодит хэмжилт биш. AI зөвлөмжийг мэргэжлийн үнэлгээний оронд ашиглахгүй.
+                    Агааржуулалт, яндан, галлагаа болон угаарын аюулгүй байдлын талаар AI үнэлгээ өгөхгүй. Шаардлагатай
+                    агааржуулалтыг бүү хаа.</p>
+            </div>
+        </section>
+        <section class="section" id="safety">
+            <div class="eyebrow">03 / АЮУЛГҮЙ БАЙДАЛ</div>
+            <h2>Угаараас сэргийлэх</h2>
+            <div class="panel">
+                <p><strong>Galomt AI угаарын хийг хэмжихгүй, илрүүлэхгүй, аюулгүй гэж батлахгүй.</strong> Баталгаажсан
+                    угаар мэдрэгчийг орлохгүй. Шаардлагатай агааржуулалтыг бүү хаа.</p>
+                <p>Угаарын хордлого сэжиглэгдсэн эсвэл мэдрэгч дохиолбол гадагш цэвэр агаарт нэн даруй гарч, гаднаас
+                    яаралтай тусламж дуудна. Мэргэжлийн байгууллага зөвшөөрөх хүртэл буцаж орохгүй.</p>
+                <p class="muted">Сургалтын мэдээлэл; мэргэжлийн баталгаажуулалт шаардлагатай.</p>
+            </div>
+        </section>
+        <section class="section" id="model">
+            <div class="eyebrow">04 / СУРГАЛТЫН АРГАЧЛАЛ</div>
+            <h2>AI загвар хэрхэн ажилладаг вэ?</h2>
+            <div class="panel">
+                <div class="pipeline"><span>Collect</span> → <span>Clean</span> → <span>Train</span> → <span>Test</span>
+                    → <span>Deploy</span></div>
+                <p>L3 — Python · L7 — Linear Regression · L8 — Decision Tree, Random Forest</p>
+                <div id="metrics" class="metrics"></div>
+                <div id="matrix"></div>
+                <p><strong>Хязгаарлалт:</strong> Сургалтын өгөгдлийг физикийн энгийн томьёогоор зохиосон. Test
+                    үзүүлэлтүүд нь зөвхөн тухайн симуляцын өгөгдөлд хамаарна. Регресс нь томьёоны нийлбэрийг дахин
+                    сурдаг тул бодит хэмжилтийн баталгаа биш. Ангилал нь хэмжилт биш, хамгийн их тооцоолсон хийцийг
+                    таамагладаг. Бодит хэрэглээнд ашиглахын өмнө мэргэжлийн хэмжилтээр сургаж, бие даасан өгөгдлөөр
+                    шалгана.</p><a class="secondary link" href="synthetic_data.csv" download>CSV өгөгдөл татах</a> <a
+                    class="secondary link" href="train_model.py" download>Python код татах</a>
+            </div>
+        </section>
+    </main>
+    <footer>GALOMT AI · Сургалтын prototype · Дулааны камергүй тооцоолол, хэмжилт биш</footer>
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
